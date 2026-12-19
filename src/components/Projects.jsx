@@ -4,6 +4,7 @@ import { ArrowUpRight, FolderGit2, Star } from 'lucide-react';
 import Section from './Section.jsx';
 import Reveal from './Reveal.jsx';
 import { GithubIcon } from './icons.jsx';
+import { useTheme } from '../lib/theme.js';
 import SpotlightCard from './reactbits/SpotlightCard.jsx';
 
 const INITIAL = 6;
@@ -38,12 +39,15 @@ export function ProjectLinks({ project, className = '' }) {
 }
 
 function ProjectCard({ project, delay }) {
+  const { theme, colors } = useTheme();
+
   return (
     <Reveal delay={delay} as="article" className="flex">
       <SpotlightCard
         className="group flex w-full flex-col rounded-xl! p-0!"
         style={{ '--spotlight-card-surface': 'var(--color-surface)', '--spotlight-card-shadow': 'none' }}
-        spotlightColor="#2dd4bf"
+        theme={theme}
+        spotlightColor={colors.accent}
         intensity={0.12}
         spotlightSize={260}
         borderGlow={0.7}

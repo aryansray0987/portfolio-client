@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import { api } from '../lib/api.js';
 import Reveal from './Reveal.jsx';
+import { useTheme } from '../lib/theme.js';
 import StarBorder from './reactbits/StarBorder.jsx';
 
 export default function Contact({ profile, index }) {
+  const { theme, colors } = useTheme();
   const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
@@ -86,7 +88,7 @@ export default function Contact({ profile, index }) {
               <input id="c-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update} />
             </div>
             {error && <p className="text-sm text-red-400">{error}</p>}
-            <StarBorder type="submit" color="#2dd4bf" radius={10} className="w-full text-sm" disabled={status === 'sending'}>
+            <StarBorder type="submit" theme={theme} color={colors.accent} radius={10} className="w-full text-sm" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending…' : (<>Send message <Send className="size-4" /></>)}
             </StarBorder>
           </form>

@@ -3,7 +3,7 @@ import Section from './Section.jsx';
 import Reveal from './Reveal.jsx';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
-// Devicon logos that are black and would vanish on the dark background
+// Devicon logos that are black and would vanish on the dark background (only inverted in dark mode)
 const DARK_ICONS = new Set(['nextjs', 'express', 'github', 'apple', 'vercel', 'flask', 'rust', 'socketio', 'threejs', 'markdown', 'nextjs-line']);
 
 function SkillIcon({ icon, name }) {
@@ -22,7 +22,7 @@ function SkillIcon({ icon, name }) {
       alt=""
       aria-hidden
       loading="lazy"
-      className={`size-4 ${DARK_ICONS.has(icon) ? 'invert' : ''}`}
+      className={`size-4 ${DARK_ICONS.has(icon) ? 'in-data-[theme=light]:invert-0 invert' : ''}`}
       onError={() => setAttempt((a) => a + 1)}
       title={name}
     />

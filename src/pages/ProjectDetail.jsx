@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { api } from '../lib/api.js';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 import Spinner from '../components/Spinner.jsx';
 import { GithubIcon } from '../components/icons.jsx';
 
@@ -36,9 +37,12 @@ export default function ProjectDetail() {
 
   return (
     <main className="container-page max-w-3xl py-12 sm:py-20">
-      <Link to="/#projects" className="btn-ghost -ml-4 mb-10">
-        <ArrowLeft className="size-4" /> Back
-      </Link>
+      <div className="mb-10 flex items-center justify-between">
+        <Link to="/#projects" className="btn-ghost -ml-4">
+          <ArrowLeft className="size-4" /> Back
+        </Link>
+        <ThemeToggle />
+      </div>
 
       <h1 className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">{project.title}</h1>
       {project.summary && <p className="mt-4 text-lg leading-relaxed">{project.summary}</p>}

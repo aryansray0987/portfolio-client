@@ -24,7 +24,7 @@ function Lightbox({ cert, onClose }) {
       className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/85 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
-      <button type="button" className="btn-ghost absolute top-4 right-4 p-2 text-zinc-200" onClick={onClose} aria-label="Close" autoFocus>
+      <button type="button" className="btn-ghost absolute top-4 right-4 p-2 text-white! hover:bg-white/10!" onClick={onClose} aria-label="Close" autoFocus>
         <X className="size-6" />
       </button>
       <img
@@ -33,9 +33,9 @@ function Lightbox({ cert, onClose }) {
         className="max-h-[80vh] max-w-full rounded-lg border border-line object-contain shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       />
-      <p className="text-center text-sm text-zinc-300">
+      <p className="text-center text-sm text-white/85">
         {cert.title}
-        {cert.issuer && <span className="text-zinc-500"> · {cert.issuer}</span>}
+        {cert.issuer && <span className="text-white/60"> · {cert.issuer}</span>}
       </p>
     </div>
   );
@@ -57,7 +57,7 @@ function CertCard({ cert, delay, onOpen }) {
             loading="lazy"
             className="size-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
           />
-          <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-black/70 px-2 py-1 text-xs text-zinc-200 opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-black/70 px-2 py-1 text-xs text-white/90 opacity-0 transition-opacity group-hover:opacity-100">
             <Maximize2 className="size-3" /> View
           </span>
         </button>

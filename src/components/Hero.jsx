@@ -3,10 +3,11 @@ import SocialLinks from './SocialLinks.jsx';
 import DotGrid from './reactbits/DotGrid.jsx';
 import SplitText from './reactbits/SplitText.jsx';
 import StarBorder from './reactbits/StarBorder.jsx';
-
-const ACCENT = '#2dd4bf';
+import { useTheme } from '../lib/theme.js';
 
 export default function Hero({ profile, hasProjects }) {
+  const { theme, colors } = useTheme();
+
   return (
     <section id="top" className="relative isolate flex min-h-[92vh] items-center overflow-hidden pt-16">
       {/* Interactive dot grid background (full width) */}
@@ -14,8 +15,8 @@ export default function Hero({ profile, hasProjects }) {
         <DotGrid
           dotSize={3}
           gap={22}
-          baseColor="#2a2a30"
-          activeColor={ACCENT}
+          baseColor={colors.dots}
+          activeColor={colors.accent}
           proximity={130}
           glow={0.6}
           fade={0.7}
@@ -55,7 +56,7 @@ export default function Hero({ profile, hasProjects }) {
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
           {hasProjects && (
-            <StarBorder as="a" href="#projects" color={ACCENT} radius={10} className="text-sm">
+            <StarBorder as="a" href="#projects" theme={theme} color={colors.accent} radius={10} className="text-sm">
               View my work <ArrowRight className="size-4" />
             </StarBorder>
           )}
