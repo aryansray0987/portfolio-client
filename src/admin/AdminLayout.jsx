@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate, useOutletContext } from 'react-router-dom';
 import { ExternalLink, Inbox, LayoutDashboard, LogOut, Menu, UserRound, X } from 'lucide-react';
 import { auth } from '../lib/api.js';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 import { collections } from './config.js';
 
 const nav = [
@@ -43,6 +44,9 @@ export default function AdminLayout() {
       ))}
 
       <div className="mt-auto space-y-1 border-t border-line pt-4">
+        <div className="flex items-center justify-between px-3 py-2 text-sm text-zinc-400">
+          Light mode <ThemeToggle />
+        </div>
         <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-zinc-400 hover:text-zinc-200">
           <ExternalLink className="size-4" /> View site
         </a>

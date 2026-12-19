@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { api, auth } from '../lib/api.js';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -27,7 +28,8 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
+    <main className="relative flex min-h-screen items-center justify-center px-4">
+      <ThemeToggle className="absolute top-4 right-4" />
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl border border-line bg-surface">
